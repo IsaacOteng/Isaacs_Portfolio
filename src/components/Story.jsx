@@ -234,7 +234,7 @@ const Synopsis = ({ index }) => {
             <p className='syn-role'><Scramble text={p.client} delay={85} /></p>
             <p className='syn-lead'><Scramble text={p.lead[0]} delay={125} /></p>
             <ul className='syn-stack'>{stackOf(p).map((t, k) => <li key={t}><Scramble text={t} delay={190 + k * 30} /></li>)}</ul>
-            <p className='syn-cta'><Scramble text=' ' delay={250} /></p>
+            <p className='syn-cta'><Scramble text='' delay={250} /></p>
         </div>
     )
 }
