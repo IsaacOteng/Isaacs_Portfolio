@@ -921,7 +921,7 @@ body.homeMore .hud-copy { animation: none; opacity: 0; }
         linear-gradient(var(--ink), var(--ink)) 30% 47% / 62% 2px no-repeat,
         linear-gradient(var(--ink), var(--ink)) 100% 71% / 40% 1px no-repeat,
         linear-gradient(var(--ink), var(--ink)) 12% 88% / 54% 1px no-repeat;
-    animation: syn-scratch .32s steps(1) both;
+    animation: syn-scratch .38s steps(1) both;
 }
 @keyframes syn-scratch {
     0%   { opacity: .3; transform: translate(0, 0); }
