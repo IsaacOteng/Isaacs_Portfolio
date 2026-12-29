@@ -200,7 +200,7 @@ const Scramble = ({ text, delay = 0 }) => {
         trail.className = 'scr-trail'
         rest.className = 'scr-rest'
         el.replaceChildren(done, trail, rest)
-        const dur = Math.min(380, 155 + chars.length * 3)
+        const dur = Math.min(460, 190 + chars.length * 3.5)
         let raf, start
         const paint = n => {
             done.data = chars.slice(0, n).join('')
@@ -230,11 +230,11 @@ const Synopsis = ({ index }) => {
     return (
         <div className='synopsis'>
             <p className='syn-meta'><Scramble text={meta} /></p>
-            <h3 className='druk'><Scramble text={p.name} delay={30} /></h3>
-            <p className='syn-role'><Scramble text={p.client} delay={65} /></p>
-            <p className='syn-lead'><Scramble text={p.lead[0]} delay={95} /></p>
-            <ul className='syn-stack'>{stackOf(p).map((t, k) => <li key={t}><Scramble text={t} delay={145 + k * 25} /></li>)}</ul>
-            <p className='syn-cta'><Scramble text='Click the name to open the project →' delay={190} /></p>
+            <h3 className='druk'><Scramble text={p.name} delay={40} /></h3>
+            <p className='syn-role'><Scramble text={p.client} delay={85} /></p>
+            <p className='syn-lead'><Scramble text={p.lead[0]} delay={125} /></p>
+            <ul className='syn-stack'>{stackOf(p).map((t, k) => <li key={t}><Scramble text={t} delay={190 + k * 30} /></li>)}</ul>
+            <p className='syn-cta'><Scramble text='Click the name to open the project →' delay={250} /></p>
         </div>
     )
 }
