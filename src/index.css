@@ -628,7 +628,7 @@ body.loading:not(.aboutShow) .basicScroll .btn-page-back { transform: translateX
 }
 @media (max-width: 567px) {
     .work-page .case-study .intro { flex-wrap: wrap; }
-    .work-page .case-study .intro .credits { order: 1; margin-left: 0; }
+    .work-page .case-study .intro .credits { order: 1; width: 100%; margin-left: 0; }
     .work-page .case-study .intro .summary { order: 2; margin-top: 15vw; }
 }
 
@@ -1340,6 +1340,9 @@ body.theme-aurora.home-page .ui .social a { background-color: rgba(11,27,63,.6);
     body.theme-aurora .ui .info, body.theme-aurora.ultra-mode .ui .info { background-color: rgba(8,18,44,.7); -webkit-backdrop-filter: blur(28px) saturate(160%); backdrop-filter: blur(28px) saturate(160%); }
     body.theme-aurora .ui.solid, body.theme-aurora.ultra-mode .ui.solid { background-color: rgba(11,27,63,.7); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur); }
     body.theme-aurora .ui .mobile-cv, body.theme-aurora .ui .mobile-theme { border-color: transparent; background: var(--glass-hi); }
+    /* a blurred bar would trap the full-screen menu inside its own height, so the
+       bar drops its blur while the menu is open (the menu brings its own) */
+    body.theme-aurora.mobileNavOpen .ui.solid, body.theme-aurora.aboutShow .ui.solid { background-color: transparent; -webkit-backdrop-filter: none; backdrop-filter: none; }
 }
 @media (min-width: 768px) {
     body.theme-aurora .topbar {

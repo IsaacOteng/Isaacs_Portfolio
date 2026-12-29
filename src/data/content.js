@@ -82,12 +82,12 @@ export const projects = [
         card: snapseekmatchedCard,
         images: [snapseekmatched, snapseekdashboard, snapseekupload],
         meta: 'Accra · 2026',
-        role: 'Final year project',
+        role: 'Personal project | Event photography',
         description: "A smart photo retrieval platform for event photography. Guests find and download their own photos from large event galleries using face recognition, while every photo stays in the photographer's own cloud storage (Google Drive, Dropbox, …).",
         link: 'https://github.com/IsaacOteng/Snapseek_public',
         features: [
             'Face recognition photo matching with InsightFace (SCRFD detection)',
-            "Reads straight from the photographer's cloud storage — photos are never stored",
+            "Reads straight from the photographer's cloud storage photos are never stored",
             'Photographer dashboard and guest self-service download flow',
             'Background face-indexing pipeline on Celery and Redis',
         ],
@@ -157,7 +157,7 @@ export const projects = [
         images: [tertitask],
         meta: 'Accra · 2026',
         role: 'Freelance marketplace',
-        description: 'A full-stack freelance marketplace that brings task management, payments and conversations into one clean workspace. Find work, hire talent, get paid — no spreadsheets, no back-and-forth.',
+        description: 'A full-stack freelance marketplace that brings task management, payments and conversations into one clean workspace. Find work, hire talent, get paid no spreadsheets, no back-and-forth.',
         linkLabel: 'Personal project · Accra',
         link: '',
         features: [
@@ -174,7 +174,7 @@ export const projects = [
         images: [finalocs, finalocs2, finalocs3],
         meta: 'Accra · 2025',
         role: 'Client · booking site',
-        description: 'The official booking website for Fina Locs — a brand-focused storefront where clients browse services and book appointments through a streamlined checkout.',
+        description: 'The official booking website for Fina Locs a brand-focused storefront where clients browse services and book appointments through a streamlined checkout.',
         link: 'https://finalocs.com/',
         features: [
             'Booking flow built around the Fina Locs service menu',

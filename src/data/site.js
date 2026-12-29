@@ -38,21 +38,21 @@ export const about = {
         'Partnering with founders, teams and brands that value engineering and design integrity.',
         'Delivering complete products, from the database and background workers to the interface people actually touch.',
     ],
-    availability: { title: 'Now —', body: 'Remotely, Accra' },
+    availability: { title: 'Now ', body: 'Remotely, Accra' },
     services: {
-        title: 'Development —',
+        title: 'Development ',
         items: ['Full-stack Web Apps', 'Django & REST APIs', 'React Front-ends', 'Payments & Realtime'],
     },
     // Right column: on vanholtz.co this is "Awards". Same layout, filled with the stack.
     columnTwo: {
         heading: 'Stack',
         groups: [
-            { title: 'Frontend —', lines: ['React, Next.js, JavaScript,', 'Tailwind, Framer Motion'] },
-            { title: 'Backend —', lines: ['Python, Django, Django REST,', 'PostgreSQL, Redis, Celery'] },
-            { title: 'Realtime —', lines: ['Django Channels, WebSockets'] },
-            { title: 'Payments —', lines: ['Paystack'] },
-            { title: 'Platforms —', lines: ['Firebase, Cloudflare R2,', 'Render, Vercel, Docker'] },
-            { title: 'Monitoring —', lines: ['Sentry'] },
+            { title: 'Frontend ', lines: ['React, Next.js, JavaScript,', 'Tailwind, Framer Motion'] },
+            { title: 'Backend ', lines: ['Python, Django, Django REST,', 'PostgreSQL, Redis, Celery'] },
+            { title: 'Realtime ', lines: ['Django Channels, WebSockets'] },
+            { title: 'Payments ', lines: ['Paystack'] },
+            { title: 'Platforms ', lines: ['Firebase, Cloudflare R2,', 'Render, Vercel, Docker'] },
+            { title: 'Monitoring ', lines: ['Sentry'] },
         ],
     },
 }
