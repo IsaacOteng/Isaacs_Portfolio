@@ -903,7 +903,7 @@ body.homeMore .hud-copy { animation: none; opacity: 0; }
 /* hovering a name: the drawing gives way to a short synopsis */
 .story svg, .story-foot { transition: opacity .3s; }
 .story.is-synopsis svg, .story.is-synopsis .story-foot { opacity: 0; }
-.synopsis { position: absolute; inset: 22px 70px 20px 28px; display: flex; flex-direction: column; justify-content: center; animation: syn-in .4s var(--ease-out-quint); }
+.synopsis { position: absolute; inset: 22px 70px 20px 28px; display: flex; flex-direction: column; justify-content: center; animation: syn-in .2s ease-out; }
 .synopsis p { margin: 0; }
 .syn-meta, .syn-role, .syn-cta { font: 500 11px/1.5 var(--mono); letter-spacing: .14em; text-transform: uppercase; }
 .syn-meta { opacity: .55; }
@@ -913,6 +913,28 @@ body.homeMore .hud-copy { animation: none; opacity: 0; }
 .syn-stack li { padding: 6px 10px; border: 1px solid var(--ink); border-radius: 3px; font: 500 10px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; }
 .syn-cta { margin-top: 26px !important; opacity: .7; }
 @keyframes syn-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+/* scratches: a few hairlines that jump about and fade while the text decodes */
+.synopsis::after {
+    content: ''; position: absolute; inset: -6px -40px -6px -14px; pointer-events: none; opacity: 0;
+    background:
+        linear-gradient(var(--ink), var(--ink)) 0 18% / 100% 1px no-repeat,
+        linear-gradient(var(--ink), var(--ink)) 30% 47% / 62% 2px no-repeat,
+        linear-gradient(var(--ink), var(--ink)) 100% 71% / 40% 1px no-repeat,
+        linear-gradient(var(--ink), var(--ink)) 12% 88% / 54% 1px no-repeat;
+    animation: syn-scratch .32s steps(1) both;
+}
+@keyframes syn-scratch {
+    0%   { opacity: .3; transform: translate(0, 0); }
+    20%  { opacity: .22; transform: translate(-18px, 9%) scaleX(.7); }
+    40%  { opacity: .25; transform: translate(14px, -12%); }
+    60%  { opacity: .15; transform: translate(-8px, 21%) scaleX(1.2); }
+    80%  { opacity: .08; transform: translate(6px, -6%); }
+    100% { opacity: 0; }
+}
+.scr-trail { opacity: .35; }
+.scr-rest { opacity: 0; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; }
+@media (prefers-reduced-motion: reduce) { .synopsis::after { display: none; } }
 /* below the stack the story docks as a small panel, bottom right */
 @media (min-width: 768px) {
     body.homeMore .story {

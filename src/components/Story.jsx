@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react'
+import React, { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { projects, stackOf } from '../data/site'
 
 /*
@@ -180,17 +180,61 @@ const chapters = [
     },
 ]
 
-// Hovering a name on the stage swaps the drawing for a short synopsis
+// Text that types itself in behind a short, faint trail of random glyphs.
+// The rest of the line is laid out but invisible, so nothing reflows. It writes
+// straight to the DOM (no re-renders) and is skipped for reduced-motion users.
+const GLYPHS = '#%&*+=/<>?!ABCDEFGHJKLMNPQRSTUVWXYZ0123456789'
+const LOWER = 'abcdefghjkmnpqrstuvwxyz#%&*+=/?'
+const pick = set => set[Math.floor(Math.random() * set.length)]
+const rnd = c => (c === ' ' ? ' ' : pick(c >= 'a' && c <= 'z' ? LOWER : GLYPHS))
+const TRAIL = 3
+const Scramble = ({ text, delay = 0 }) => {
+    const ref = useRef(null)
+    useLayoutEffect(() => {
+        const el = ref.current
+        if (matchMedia('(prefers-reduced-motion: reduce)').matches) { el.textContent = text; return }
+        const chars = [...text]
+        const done = document.createTextNode('')
+        const trail = document.createElement('span')
+        const rest = document.createElement('span')
+        trail.className = 'scr-trail'
+        rest.className = 'scr-rest'
+        el.replaceChildren(done, trail, rest)
+        const dur = Math.min(380, 155 + chars.length * 3)
+        let raf, start
+        const paint = n => {
+            done.data = chars.slice(0, n).join('')
+            trail.textContent = chars.slice(n, n + TRAIL).map(rnd).join('')
+            rest.textContent = chars.slice(n + TRAIL).join('')
+        }
+        paint(0)
+        const tick = now => {
+            start ??= now
+            const t = now - start - delay
+            const n = t <= 0 ? 0 : Math.floor(chars.length * Math.min(1, t / dur))
+            if (n >= chars.length) { el.textContent = text; return }
+            paint(n)
+            raf = requestAnimationFrame(tick)
+        }
+        raf = requestAnimationFrame(tick)
+        return () => cancelAnimationFrame(raf)
+    }, [text, delay])
+    return <><span ref={ref} aria-hidden='true' /><span className='sr-only'>{text}</span></>
+}
+
+// Hovering a name on the stage swaps the drawing for a short synopsis,
+// scratched in and decoded line by line
 const Synopsis = ({ index }) => {
     const p = projects[index]
+    const meta = `Project ${String(index + 1).padStart(2, '0')}/${String(projects.length).padStart(2, '0')}${p.year ? ` · ${p.year}` : ''}`
     return (
         <div className='synopsis'>
-            <p className='syn-meta'>Project {String(index + 1).padStart(2, '0')}/{String(projects.length).padStart(2, '0')}{p.year ? ` · ${p.year}` : ''}</p>
-            <h3 className='druk'>{p.name}</h3>
-            <p className='syn-role'>{p.client}</p>
-            <p className='syn-lead'>{p.lead[0]}</p>
-            <ul className='syn-stack'>{stackOf(p).map(t => <li key={t}>{t}</li>)}</ul>
-            <p className='syn-cta'>Click the name to open the project →</p>
+            <p className='syn-meta'><Scramble text={meta} /></p>
+            <h3 className='druk'><Scramble text={p.name} delay={30} /></h3>
+            <p className='syn-role'><Scramble text={p.client} delay={65} /></p>
+            <p className='syn-lead'><Scramble text={p.lead[0]} delay={95} /></p>
+            <ul className='syn-stack'>{stackOf(p).map((t, k) => <li key={t}><Scramble text={t} delay={145 + k * 25} /></li>)}</ul>
+            <p className='syn-cta'><Scramble text='Click the name to open the project →' delay={190} /></p>
         </div>
     )
 }
