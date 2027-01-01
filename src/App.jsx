@@ -1,4 +1,3 @@
-import React from 'react'
 import { Navigate, Route, Routes } from 'react-router-dom'
 import { TransitionProvider } from './components/Transitions'
 import Shell from './components/Shell'
