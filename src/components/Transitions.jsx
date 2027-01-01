@@ -4,7 +4,7 @@
   - home -> case study: rows swing away, the picked one flattens and
     shrinks (body.outro), the stage drifts up, then the route changes
 */
-import React, { useCallback, useContext, useEffect, useRef } from 'react'
+import { useCallback, useContext, useEffect, useRef } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
 import { body } from './engine'
 import { GoContext } from './go'
@@ -36,7 +36,7 @@ export const TransitionProvider = ({ children }) => {
     // New route mounted behind the curtain: reset scroll, then lift it
     useEffect(() => {
         window.scrollTo(0, 0)
-        const id = setTimeout(() => body().remove('loading', 'outro', 'first-load'), 120)
+        const id = setTimeout(() => body().remove('loading', 'outro'), 120)
         return () => clearTimeout(id)
     }, [location.pathname])
 
