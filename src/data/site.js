@@ -59,12 +59,7 @@ export const about = {
 
 // How each name breaks on the home stage (one array entry per line)
 const display = {
-    'Snapseek': ['Snapseek'],
-    'Tertitask': ['Tertitask'],
     'Travel Together': ['Travel', 'Together'],
-    'Fina Locs': ['Fina Locs'],
-    'Susu': ['Susu'],
-    'Efiewura': ['Efiewura'],
 }
 
 const slugify = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, '')
@@ -80,7 +75,7 @@ const splitLead = (text) => {
     return m ? [m[1], m[2]] : [text, '']
 }
 
-const real = baseProjects.map(p => {
+export const projects = baseProjects.map(p => {
     const [lead, rest] = splitLead(p.description)
     return {
         slug: slugify(p.name),
@@ -125,8 +120,6 @@ const real = baseProjects.map(p => {
 // the tech tags shown in a project's synopsis
 export const stackOf = (p) => (p.credits.find(c => c.title === 'Stack:')?.value || '').split(',').map(x => x.trim()).filter(Boolean)
 
-export const projects = real
-
 // Journal listing. Articles have no artwork yet, so these images are stand-ins.
 const journalImages = [studio, portrait, snapseekDashboard]
 const titleLines = {
@@ -150,7 +143,6 @@ export const posts = baseArticles.map((a, i) => ({
 
 export const intro = {
     photo: suitPortrait,
-    photoCredit: '',
     statement: 'I build practical, well-built software, from the database and background workers to the interface people actually touch.',
     body: [
         "I'm a fullstack software engineer in Accra, Ghana. I work mostly in Django and React, with realtime features, payments and background jobs where a product needs them.",
