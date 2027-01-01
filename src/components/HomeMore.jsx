@@ -38,7 +38,6 @@ const Hello = () => (
     <section className='more-hello reveal' id='hello'>
         <figure className='photo'>
             <img src={intro.photo} alt={`${site.who[0]} in a pinstripe suit`} loading='lazy' />
-            <figcaption>{intro.photoCredit}</figcaption>
         </figure>
         <div className='words'>
             <Eyebrow n='01'>Hello</Eyebrow>
