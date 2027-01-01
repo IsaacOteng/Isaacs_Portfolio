@@ -29,16 +29,14 @@ export const contact = {
     phone: '+233 545573689',
     phoneHref: 'tel:+233545573689',
     whatsapp: 'https://wa.me/233545573689',
-    location: 'Accra, Ghana',
     resume: '/isaac-oteng-resume.pdf',
     resumeName: 'Isaac Oteng Resume.pdf',
 }
 
 export const socials = [
-    { label: 'GitHub',   short: 'GH', url: 'https://github.com/IsaacOteng' },
-    { label: 'LinkedIn', short: 'IN', url: 'https://www.linkedin.com/in/isaac-oteng-1b046b287' },
-    { label: 'X',        short: 'X',  url: 'https://x.com/izaacjnr' },
-    { label: 'Substack', short: 'SS', url: 'https://substack.com/@izaacjnr' },
+    { label: 'GitHub', url: 'https://github.com/IsaacOteng' },
+    { label: 'LinkedIn', url: 'https://www.linkedin.com/in/isaac-oteng-1b046b287' },
+    { label: 'X', url: 'https://x.com/izaacjnr' },
 ]
 
 export const stats = [
@@ -189,28 +187,19 @@ export const articles = [
     {
         id: 2,
         title: 'Perfectionism vs Consistency',
-        excerpt: 'Exploring the balance between striving for perfection and maintaining consistent delivery in software development.',
         date: 'Jan 20, 2026',
-        category: 'Productivity',
-        readTime: '3 min',
         link: 'https://substack.com/@izaacjnr/p-185241198',
     },
     {
         id: 1,
         title: 'React Performance Optimization',
-        excerpt: 'Advanced techniques to make React applications render less, load faster and feel instant.',
         date: 'Dec 10, 2025',
-        category: 'React',
-        readTime: '6 min',
         link: '',
     },
     {
         id: 3,
         title: 'Full-Stack Development Best Practices',
-        excerpt: 'A practical guide to building scalable full-stack applications with modern tooling.',
         date: 'Nov 5, 2025',
-        category: 'Development',
-        readTime: '5 min',
         link: '',
     },
 ]
